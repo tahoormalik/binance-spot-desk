@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    environment:
+      LIVE_TRADING_ENABLED: "false"
+      DATABASE_URL: sqlite:////data/trading.db
+    volumes:
+      - trading-data:/data
+    restart: unless-stopped
+
+volumes:
+  trading-data:

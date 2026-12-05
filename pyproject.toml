@@ -1,0 +1,49 @@
+[project]
+name = "binance-spot-platform"
+version = "0.1.0"
+description = "Binance Spot research, paper, and testnet trading desk. Live production orders are sealed."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pydantic-settings>=2.6",
+  "sqlalchemy>=2.0",
+  "httpx>=0.27",
+  "websockets>=13",
+  "numpy>=2.1",
+  "pandas>=2.2",
+  "alembic>=1.14",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.8",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.ruff]
+line-length = 120
+src = ["backend"]
+
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+markers = [
+  "integration: calls Binance Spot Testnet public endpoints",
+]
+addopts = "-m 'not integration'"
+
+[tool.uv]
+package = true
